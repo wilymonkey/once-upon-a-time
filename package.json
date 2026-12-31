@@ -1,0 +1,15 @@
+{
+	"name": "once-upon-a-time",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "bun build src/main.ts --outfile main.js --target browser --format cjs --external obsidian --watch",
+		"build": "tsc && bun build src/main.ts --outfile main.js --target browser --format cjs --external obsidian",
+		"test": "bun test"
+	},
+	"devDependencies": {
+		"obsidian": "^1.16.0",
+		"typescript": "^7.1.2"
+	}
+}

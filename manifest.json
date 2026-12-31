@@ -1,0 +1,9 @@
+{
+	"id": "once-upon-a-time",
+	"name": "Once Upon a Time",
+	"version": "0.1.0",
+	"minAppVersion": "1.5.7",
+	"description": "A one-line-a-day journal that shows what you wrote on this date in previous years.",
+	"author": "Rohit",
+	"isDesktopOnly": false
+}

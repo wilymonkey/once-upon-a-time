@@ -1,0 +1,88 @@
+.ouat-page {
+	max-width: 42rem;
+	margin: 0 auto;
+	padding: var(--size-4-8) var(--size-4-4);
+}
+
+.ouat-header {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: var(--size-4-4);
+	margin-bottom: var(--size-4-6);
+}
+
+.ouat-weekday {
+	color: var(--text-muted);
+}
+
+.ouat-page .ouat-date {
+	margin: 0;
+}
+
+.ouat-nav {
+	display: flex;
+	align-items: center;
+	gap: var(--size-4-1);
+}
+
+.ouat-nav button:disabled {
+	opacity: 0.3;
+	cursor: default;
+}
+
+.ouat-page textarea.ouat-input {
+	display: block;
+	width: 100%;
+	min-height: 0;
+	padding: var(--size-4-3) var(--size-4-4);
+	font-family: var(--font-text);
+	font-size: var(--font-text-size);
+	line-height: var(--line-height-normal);
+	resize: none;
+	overflow: hidden;
+}
+
+.ouat-status {
+	min-height: 1.5em;
+	margin-top: var(--size-4-2);
+	color: var(--text-faint);
+	font-size: var(--font-ui-smaller);
+}
+
+.ouat-past {
+	margin-top: var(--size-4-6);
+}
+
+.ouat-entry {
+	display: flex;
+	gap: var(--size-4-6);
+	padding: var(--size-4-4) 0;
+	border-top: 1px solid var(--background-modifier-border);
+}
+
+.ouat-entry-label {
+	flex: 0 0 6rem;
+}
+
+.ouat-year {
+	font-weight: var(--font-semibold);
+}
+
+.ouat-ago {
+	color: var(--text-faint);
+	font-size: var(--font-ui-smaller);
+}
+
+.ouat-text {
+	flex: 1;
+	min-width: 0;
+	line-height: var(--line-height-normal);
+	overflow-wrap: anywhere;
+	user-select: text;
+}
+
+.ouat-empty {
+	color: var(--text-faint);
+}
