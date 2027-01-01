@@ -6,7 +6,8 @@
 	"scripts": {
 		"dev": "bun build src/main.ts --outfile main.js --target browser --format cjs --external obsidian --watch",
 		"build": "tsc && rm -rf dist && bun build src/main.ts --outfile dist/once-upon-a-time/main.js --target browser --format cjs --external obsidian && cp manifest.json styles.css dist/once-upon-a-time/ && tar -czf dist/once-upon-a-time.tar.gz -C dist once-upon-a-time",
-		"test": "bun test"
+		"test": "bun test",
+		"bump": "bun scripts/bump.ts"
 	},
 	"devDependencies": {
 		"obsidian": "^1.16.0",

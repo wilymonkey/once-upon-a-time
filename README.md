@@ -35,3 +35,12 @@ tar -xzf dist/once-upon-a-time.tar.gz -C <vault>/.obsidian/plugins
 ```
 
 Then enable the plugin under **Settings → Community plugins**.
+
+## Release
+
+```sh
+bun run bump 0.2.0
+git push --follow-tags
+```
+
+`bump` sets the version in `package.json` and `manifest.json`, commits it and tags it. When the tag reaches GitHub, a workflow builds the plugin and publishes a release that [BRAT](https://github.com/TfTHacker/obsidian42-brat) can install.
