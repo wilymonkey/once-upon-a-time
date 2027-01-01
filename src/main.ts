@@ -1,29 +1,44 @@
 import { normalizePath, Plugin } from "obsidian";
-import { type Entry, monthFileName, readEntries, writeEntry } from "./journal";
+import { type Entry, monthFileName, readEntries, timeReached, writeEntry } from "./journal";
 import { DEFAULT_SETTINGS, type JournalSettings, JournalSettingTab } from "./settings";
 import { JournalView, VIEW_TYPE } from "./view";
 
 export default class OnceUponATimePlugin extends Plugin {
 	settings: JournalSettings = DEFAULT_SETTINGS;
+	/** Starts at the epoch, so the first check catches a time that passed before startup. */
+	private lastAutoOpenCheck = new Date(0);
 
 	async onload(): Promise<void> {
 		this.settings = { ...DEFAULT_SETTINGS, ...(await this.loadData()) };
 
 		this.registerView(VIEW_TYPE, (leaf) => new JournalView(leaf, this));
 		this.addSettingTab(new JournalSettingTab(this.app, this));
-		this.addRibbonIcon("book-heart", "Open one line a day", () => void this.openJournal());
+		this.addRibbonIcon("book-heart", "Open Once Upon a Time", () => void this.openJournal());
 		this.addCommand({
 			id: "open",
 			name: "Open today's line",
 			callback: () => void this.openJournal(),
 		});
 
-		this.app.workspace.onLayoutReady(async () => {
-			if (!this.settings.openOnStartup) return;
-			const today = new Date();
-			const entries = await this.loadEntries(today);
-			if (!entries.some((e) => e.year === today.getFullYear() && e.text)) await this.openJournal();
+		this.app.workspace.onLayoutReady(() => {
+			void this.checkAutoOpen();
+			this.registerInterval(window.setInterval(() => void this.checkAutoOpen(), 15_000));
 		});
+	}
+
+	/** Opens the journal when the set time is reached, unless today's line is already written. */
+	private async checkAutoOpen(): Promise<void> {
+		const now = new Date();
+		const previous = this.lastAutoOpenCheck;
+		// Updated even when turned off, so changing the settings never opens the journal for a time already past.
+		this.lastAutoOpenCheck = now;
+		if (!this.settings.autoOpen || !timeReached(this.settings.autoOpenTime, previous, now)) return;
+		try {
+			const entries = await this.loadEntries(now);
+			if (!entries.some((e) => e.year === now.getFullYear() && e.text)) await this.openJournal();
+		} catch (error) {
+			console.error("Once Upon a Time: could not open automatically", error);
+		}
 	}
 
 	async saveSettings(): Promise<void> {

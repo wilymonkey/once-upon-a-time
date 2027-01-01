@@ -3,12 +3,15 @@ import type OnceUponATimePlugin from "./main";
 
 export interface JournalSettings {
 	folder: string;
-	openOnStartup: boolean;
+	autoOpen: boolean;
+	/** Local time as "HH:MM". */
+	autoOpenTime: string;
 }
 
 export const DEFAULT_SETTINGS: JournalSettings = {
-	folder: "One Line a Day",
-	openOnStartup: true,
+	folder: "Once Upon a Time",
+	autoOpen: true,
+	autoOpenTime: "20:00",
 };
 
 class FolderSuggest extends AbstractInputSuggest<TFolder> {
@@ -56,13 +59,25 @@ export class JournalSettingTab extends PluginSettingTab {
 			});
 
 		new Setting(this.containerEl)
-			.setName("Open on startup")
-			.setDesc("Open the journal when Obsidian starts, if you haven't written today's line yet.")
+			.setName("Open automatically")
+			.setDesc("Open the journal once a day at the time below, if you haven't written today's line yet.")
 			.addToggle((toggle) =>
-				toggle.setValue(this.plugin.settings.openOnStartup).onChange(async (value) => {
-					this.plugin.settings.openOnStartup = value;
+				toggle.setValue(this.plugin.settings.autoOpen).onChange(async (value) => {
+					this.plugin.settings.autoOpen = value;
 					await this.plugin.saveSettings();
 				}),
 			);
+
+		new Setting(this.containerEl)
+			.setName("Opening time")
+			.setDesc("If Obsidian isn't running at this time, the journal opens when you next start it that day.")
+			.addText((text) => {
+				text.inputEl.type = "time";
+				text.setValue(this.plugin.settings.autoOpenTime).onChange(async (value) => {
+					if (!value) return; // The field is empty while a time is half typed.
+					this.plugin.settings.autoOpenTime = value;
+					await this.plugin.saveSettings();
+				});
+			});
 	}
 }

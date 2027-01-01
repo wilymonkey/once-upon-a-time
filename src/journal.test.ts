@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { monthFileName, readEntries, writeEntry } from "./journal";
+import { monthFileName, readEntries, timeReached, writeEntry } from "./journal";
 
 const day = (y: number, m: number, d: number) => new Date(y, m - 1, d);
 
@@ -46,4 +46,19 @@ test("text containing special characters round-trips", () => {
 	const text = "$& 10:30: [[Link]] # not a heading";
 	const md = writeEntry("## May 1\n\n- 2026: old\n", day(2026, 5, 1), text);
 	expect(readEntries(md, day(2026, 5, 1))).toEqual([{ year: 2026, text }]);
+});
+
+test("the opening time is reached once a day, including when it passed before startup", () => {
+	const at = (d: number, h: number, m: number, s = 0) => new Date(2026, 4, d, h, m, s);
+	const startup = new Date(0);
+	expect(timeReached("20:00", startup, at(1, 19, 59, 59))).toBe(false);
+	expect(timeReached("20:00", startup, at(1, 22, 0))).toBe(true);
+	expect(timeReached("20:00", at(1, 19, 59, 50), at(1, 20, 0, 5))).toBe(true);
+	expect(timeReached("20:00", at(1, 20, 0), at(1, 20, 0, 15))).toBe(false);
+	// Asleep from before one day's time until the next morning: wait for the new day's time.
+	expect(timeReached("20:00", at(1, 19, 0), at(2, 9, 0))).toBe(false);
+	expect(timeReached("20:00", at(2, 9, 0), at(2, 20, 0))).toBe(true);
+	// Moved to an earlier time that has already passed today.
+	expect(timeReached("09:00", at(1, 14, 0), at(1, 14, 0, 15))).toBe(false);
+	expect(timeReached("", startup, at(1, 22, 0))).toBe(false);
 });

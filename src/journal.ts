@@ -1,4 +1,5 @@
-// The Markdown format of a month file. No Obsidian imports, so it can be tested alone.
+// The Markdown format of a month file, and when to open the journal.
+// No Obsidian imports, so it can be tested alone.
 
 export interface Entry {
 	year: number;
@@ -24,6 +25,14 @@ export function monthFileName(date: Date): string {
 /** Collapses all whitespace, including line breaks, so an entry is always one line. */
 export function toOneLine(text: string): string {
 	return text.replace(/\s+/g, " ").trim();
+}
+
+/** Whether today's `time` ("HH:MM") was reached after `previous` and no later than `now`. */
+export function timeReached(time: string, previous: Date, now: Date): boolean {
+	const match = /^(\d{2}):(\d{2})/.exec(time);
+	if (!match) return false;
+	const due = new Date(now.getFullYear(), now.getMonth(), now.getDate(), Number(match[1]), Number(match[2]));
+	return previous < due && due <= now;
 }
 
 function headingDay(line: string, date: Date): number | null {

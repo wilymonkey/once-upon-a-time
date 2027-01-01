@@ -34,7 +34,7 @@ export class JournalView extends ItemView {
 	}
 
 	getDisplayText(): string {
-		return "One line a day";
+		return "Once Upon a Time";
 	}
 
 	getIcon(): string {

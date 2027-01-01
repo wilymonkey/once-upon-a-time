@@ -1,8 +1,10 @@
 # Once Upon a Time
 
-An Obsidian plugin for a one-line-a-day journal. Write a line about today and see what you wrote on the same date in previous years.
+A daily journal plugin for Obsidian. Write a line about today and see what you wrote on the same date in previous years.
 
 Open it from the ribbon icon or the **Open today's line** command. Enter saves; clearing a line and pressing Enter deletes it. The arrows go to earlier days.
+
+The journal can also open by itself at a time you set (20:00 by default), if you haven't written today's line yet. If Obsidian isn't running then, the journal opens the next time you start it that day. Change the time or turn this off in the settings.
 
 ## Storage
 
@@ -25,4 +27,11 @@ bun test
 bun run build
 ```
 
-Copy `main.js`, `manifest.json` and `styles.css` to `<vault>/.obsidian/plugins/once-upon-a-time/`, then enable the plugin under **Settings → Community plugins**.
+The build writes `dist/once-upon-a-time.tar.gz`. Extract it into your vault's plugins folder:
+
+```sh
+mkdir -p <vault>/.obsidian/plugins
+tar -xzf dist/once-upon-a-time.tar.gz -C <vault>/.obsidian/plugins
+```
+
+Then enable the plugin under **Settings → Community plugins**.
